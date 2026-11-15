@@ -1,0 +1,11 @@
+Q.what is express js
+    *Express.js is a web application framework for Node.js, designed for building web applications and APIs. 
+    *It provides a robust set of features for web and mobile applications, 
+        including routing, middleware support, and template engines. 
+    *Express.js simplifies the process of handling HTTP requests and responses, 
+        making it easier to create server-side applications. 
+    *It is widely used in the development of RESTful APIs and single-page applications (SPAs).
+
+* To make server side development easier, 
+    Express.js allows developers to define routes for different HTTP methods (GET, POST, PUT, DELETE) 
+    and handle requests with middleware functions.
