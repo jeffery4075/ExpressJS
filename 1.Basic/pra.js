@@ -1,11 +1,18 @@
 import express from 'express'
+const app = express()
 
-const app = express();
+app.get('/student/:id/', (req, res) => {
+    const StudentID = req.params.id;
+    console.log(`The student id is : ${StudentID}`);
 
-app.get('/',(req,res)=>{
-
-    res.send("Hello my world")
-
+    const name = req.query.name;
+    const age = req.query.age;
+    res.json({
+        message: "Students Details",
+        StudentID: StudentID,
+        StudentName: name,
+        StudentAge: age
+    })
 })
 
 app.listen(3000, () => {
