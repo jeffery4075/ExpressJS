@@ -114,18 +114,37 @@
 // })
 // export default router;
 
+import express from 'express';
 
-import express from 'express'; 
-import { getStudents,addStudent } from '../controllers/studentController.js';
+import{
+    getStudents,
+    addStudent,
+    getStudentById,
+    updateStudent,
+    deleteStudent
+} from '../controllers/studentController.js';
 
 const router = express.Router();
 
-//Add Student route
-router.post('/addStudent', addStudent);
+// Get All Students
 
-// Get all students route
-router.get('/getStudents', getStudents);
+router.get('/getStudents',getStudents);
 
+// Add Student
+
+router.post('/addStudent',addStudent);
+
+// Get Student By ID
+
+router.get('/:id',getStudentById);
+
+// Update Student
+
+router.put('/:id',updateStudent);
+
+// Delete Student
+
+router.delete('/:id',deleteStudent);
 
 export default router;
 
