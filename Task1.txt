@@ -1,0 +1,11 @@
+Create a Cookie-Based User Login Application using Express.js.
+
+Requirements:
+1. Create a login page with username and password.
+2. Validate the username and password.
+3. If credentials are correct, create a cookie containing the username.
+4. Redirect the user to a dashboard.
+5. Display the username on the dashboard.
+6. If the cookie does not exist, prevent access to the dashboard.
+7. Provide a logout button.
+8. When the user logs out, delete the cookie.
