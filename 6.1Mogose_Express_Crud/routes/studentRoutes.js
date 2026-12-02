@@ -136,15 +136,15 @@ router.post('/addStudent',addStudent);
 
 // Get Student By ID
 
-router.get('/:id',getStudentById);
+router.get('getStudentById/:id',getStudentById);
 
 // Update Student
 
-router.put('/:id',updateStudent);
+router.put('updateStudent/:id',updateStudent);
 
 // Delete Student
 
-router.delete('/:id',deleteStudent);
+router.delete('deleteStudent/:id',deleteStudent);
 
 export default router;
 
