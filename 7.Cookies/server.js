@@ -1,5 +1,6 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
+import session from 'express-session';
 
 const app = express();
 app.use(cookieParser());
@@ -29,8 +30,10 @@ app.get('/deleteCookie', (req,res) => {
     res.send("cookie deleted successfully")
 });
 
+
+
+
+
 app.listen(3000 ,()=>{
     console.log("server is running on http://localhost:3000")
 })
-
-
