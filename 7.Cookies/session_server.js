@@ -14,7 +14,7 @@ app.use(session({
 //create a session
 app.get('/login', (req,res) => {
     req.session.username = 'Meera';
-    res.send('Login successfully')
+    res.send('Login successfully');
 });
 
 //read session
