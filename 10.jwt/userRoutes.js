@@ -3,6 +3,9 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from './User.js';
 import dotenv from 'dotenv';
+import authenticateToken from './authMiddleware.js';
+
+
 
 dotenv.config();
 const router = express.Router();
@@ -60,27 +63,27 @@ router.post('/register', async (req, res) => {
 //Login
 // Login
 
-router.post('/login',async (req,res) => {
+router.post('/login', async (req, res) => {
     try {
-        const {email,password} = req.body;
+        const { email, password } = req.body;
 
-        if (!email || !password){
+        if (!email || !password) {
             return res.status(400).json({
                 message: "All fields are required"
             });
         }
 
-        const user = await User.findOne({email});
+        const user = await User.findOne({ email });
 
-        if(!user){
+        if (!user) {
             return res.status(401).json({
                 message: "Invalid email or password"
             });
         }
 
-        const isMatch = await bcrypt.compare(password,user.password);
+        const isMatch = await bcrypt.compare(password, user.password);
 
-        if(!isMatch){
+        if (!isMatch) {
             return res.status(401).json({
                 message: "Invalid email or password"
             });
@@ -97,14 +100,38 @@ router.post('/login',async (req,res) => {
             token: token
         });
 
-    } catch(error){
+    } catch (error) {
         res.status(500).json({
             message: "Login failed"
         });
     }
 });
 
+//Protected Profile Route
 
+router.get('/profile', authenticateToken, async (req, res) => {
+    try {
+        const user = await User.findById(req.user.userId)
+            //The select() method is a Mongoose query method used 
+            // to control which fields are included 
+            // or excluded from the retrieved document.
+            .select('-password');
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        res.status(200).json({
+            message: "Profile retrieved successfully",
+            user: user
+        });
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to retrieve profile"
+        });
+    }
+})
 
 
 export default router;
