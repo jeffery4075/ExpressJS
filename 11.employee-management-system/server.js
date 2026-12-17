@@ -16,7 +16,7 @@ const PORT = process.env.PORT;
 app.use("/api/auth",authRoutes);
 
 
-app.use("api/employees",employeeRoutes)
+app.use("/api/employees",employeeRoutes)
 
 mongoose.connect(process.env.MONGO_URL)
 .then(() => {
