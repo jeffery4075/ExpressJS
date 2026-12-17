@@ -9,17 +9,18 @@ import {
 } from "../controllers/employeeController.js";
 
 import authenticateToken from "../middleware/authMiddleware.js";
+import adminOnly from "../middleware/adminMiddleware.js";
 
 const router = express.Router();
 
-router.post("/",authenticateToken,addEmployee);
+router.post("/",authenticateToken, adminOnly,addEmployee);
 
 router.get("/",authenticateToken,getAllEmployees);
 
 router.get("/:employeeId",authenticateToken,getSingleEmployee);
 
-router.put("/:employeeId", authenticateToken,updateEmployee);
+router.put("/:employeeId", authenticateToken, adminOnly,updateEmployee);
 
-router.delete("/:employeeId", authenticateToken,deleteEmployee);
+router.delete("/:employeeId", authenticateToken, adminOnly,deleteEmployee);
 
 export default router;
