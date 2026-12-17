@@ -10,10 +10,11 @@ import {
 
 import authenticateToken from "../middleware/authMiddleware.js";
 import adminOnly from "../middleware/adminMiddleware.js";
+import upload from "../middleware/uploadMiddleware.js";
 
 const router = express.Router();
 
-router.post("/",authenticateToken, adminOnly,addEmployee);
+router.post("/", authenticateToken, adminOnly,upload.single("profileImage"), addEmployee);
 
 router.get("/",authenticateToken,getAllEmployees);
 

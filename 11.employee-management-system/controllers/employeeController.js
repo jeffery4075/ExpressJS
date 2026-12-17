@@ -42,7 +42,8 @@ export const addEmployee = async (req, res) => {
             designation,
             salary,
             joiningDate,
-            status
+            status,
+            profileImage: req.file ? req.file.filename : ""
         });
 
         await employee.save();
