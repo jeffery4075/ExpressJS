@@ -182,3 +182,80 @@ export const deleteEmployee = async (req, res) => {
         });
     }
 };
+
+// Search Employees
+
+export const searchEmployees = async (req, res) => {
+    try {
+        const { name, email } = req.query;
+
+        if (!name && !email) {
+            return res.status(400).json({
+                message: "Name or email is required"
+            });
+        }
+
+        const query = {};
+
+        if (name) {
+            query.name = { $regex: name, $options: "i" };
+        }
+
+        if (email) {
+            query.email = { $regex: email, $options: "i" };
+        }
+
+        const employees = await Employee.find(query);
+
+        return res.status(200).json({
+            message: "Employees retrieved successfully",
+            employees: employees
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Failed to search employees"
+        });
+    }
+};
+
+
+// Filter Employees
+
+export const filterEmployees = async (req, res) => {
+    try {
+        const { department, designation, status } = req.query;
+
+        if (!department && !designation && !status) {
+            return res.status(400).json({
+                message: "Filter criteria is required"
+            });
+        }
+
+        const query = {};
+
+        if (department) {
+            query.department = department;
+        }
+
+        if (designation) {
+            query.designation = designation;
+        }
+
+        if (status) {
+            query.status = status;
+        }
+
+        const employees = await Employee.find(query);
+
+        return res.status(200).json({
+            message: "Employees filtered successfully",
+            employees: employees
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Failed to filter employees"
+        });
+    }
+};

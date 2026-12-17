@@ -5,7 +5,9 @@ import {
     getAllEmployees,
     getSingleEmployee,
     updateEmployee,
-    deleteEmployee
+    deleteEmployee,
+    searchEmployees,
+    filterEmployees
 } from "../controllers/employeeController.js";
 
 import authenticateToken from "../middleware/authMiddleware.js";
@@ -14,14 +16,18 @@ import upload from "../middleware/uploadMiddleware.js";
 
 const router = express.Router();
 
-router.post("/", authenticateToken, adminOnly,upload.single("profileImage"), addEmployee);
+router.get("/search", authenticateToken, searchEmployees);
 
-router.get("/",authenticateToken,getAllEmployees);
+router.get("/filter", authenticateToken, filterEmployees);
 
-router.get("/:employeeId",authenticateToken,getSingleEmployee);
+router.post("/", authenticateToken, adminOnly, upload.single("profileImage"), addEmployee);
 
-router.put("/:employeeId", authenticateToken, adminOnly,updateEmployee);
+router.get("/", authenticateToken, getAllEmployees);
 
-router.delete("/:employeeId", authenticateToken, adminOnly,deleteEmployee);
+router.get("/:employeeId", authenticateToken, getSingleEmployee);
+
+router.put("/:employeeId", authenticateToken, adminOnly, updateEmployee);
+
+router.delete("/:employeeId", authenticateToken, adminOnly, deleteEmployee);
 
 export default router;
