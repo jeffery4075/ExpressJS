@@ -3,6 +3,9 @@ import express from "express";
 import dotenv from "dotenv";
 import authRoutes from "./routes/authRoutes.js";
 
+import employeeRoutes from "./routes/employeeRoutes.js";
+
+
 
 dotenv.config();
 
@@ -13,7 +16,7 @@ const PORT = process.env.PORT;
 app.use("/api/auth",authRoutes);
 
 
-
+app.use("api/employees",employeeRoutes)
 
 mongoose.connect(process.env.MONGO_URL)
 .then(() => {
