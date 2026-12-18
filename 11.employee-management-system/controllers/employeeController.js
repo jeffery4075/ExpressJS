@@ -219,7 +219,6 @@ export const searchEmployees = async (req, res) => {
     }
 };
 
-
 // Filter Employees
 
 export const filterEmployees = async (req, res) => {
