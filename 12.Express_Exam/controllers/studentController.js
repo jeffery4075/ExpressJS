@@ -40,7 +40,7 @@ export const addStudent = async (req, res) => {
             fees
         });
 
-        await Student.save();
+        await studentDetails.save();
 
         return res.status(201).json({
             message: "Student added successfully",
@@ -148,7 +148,7 @@ export const deleteStudent = async (req, res) => {
     try {
         const { studentId } = req.params;
 
-        const student = await Student.findOneAndDelete({ studentId });
+        const student = await Student.findByIdAndDelete(studentId);
 
         if (!student) {
             return res.status(404).json({
@@ -173,7 +173,7 @@ export const filterStudent = async (req, res) => {
     try {
         const { course, batch, name } = req.query;
 
-        if (!course || !batch || !name ) {
+        if (!course && !batch && !name ) {
             return res.status(400).json({
                 message: "Filter criteria is required"
             });
