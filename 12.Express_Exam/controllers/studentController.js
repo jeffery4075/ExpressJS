@@ -73,9 +73,10 @@ export const getAllStudents = async (req, res) => {
 
 //View only one student
 
-export const getSingleStudent  = async (req, res) => {
+export const getSingleStudent = async (req, res) => {
     try {
-        const student = await Student.findById(req.params.id)
+        const student = await Student.findById(req.params.studentId);
+
         if (!student) {
             return res.status(404).json({
                 message: "Student not found"
