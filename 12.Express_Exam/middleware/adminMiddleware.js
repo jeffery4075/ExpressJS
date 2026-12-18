@@ -1,4 +1,4 @@
-import User from '../models/userModel.js'
+import User from '../model/userModel.js'
 
 const adminOnly = async (req, res, next) => {
     try {
