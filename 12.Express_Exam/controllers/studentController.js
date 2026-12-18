@@ -73,7 +73,7 @@ export const getAllStudents = async (req, res) => {
 
 //View only one student
 
-export const getStudent = async (req, res) => {
+export const getSingleStudent  = async (req, res) => {
     try {
         const student = await Student.findById(req.params.id)
         if (!student) {
